@@ -1,0 +1,187 @@
+# Sections of the list, in display order. Paper entries (data/papers.toml) point at a subsection by `section = "<group>/<id>"`.
+# `paper_ref` is the section of the SIGIR 2026 paper the subsection follows.
+
+[[group]]
+id = "background"
+title = "Background"
+intro = "Why denoising comes first: the evidence that noise hurts LLM readers, and related surveys and positions."
+
+  [[group.section]]
+  id = "noise-evidence"
+  title = "Evidence that noise hurts"
+  paper_ref = "§1–2"
+  intro = "Empirical and mechanistic studies showing that irrelevant, distracting, conflicting or excessive context degrades LLM answers."
+
+  [[group.section]]
+  id = "surveys"
+  title = "Surveys and perspectives"
+  paper_ref = ""
+  intro = "Surveys and position papers on neighbouring themes: IR in the LLM era, RAG robustness, context engineering, agentic search."
+
+  [[group.section]]
+  id = "eras"
+  title = "Milestones of the earlier eras"
+  paper_ref = "§2"
+  intro = "The paper reads IR history as a sequence of dominant bottlenecks: inaccessible → undiscoverable → misaligned → unverifiable. These are the milestones it cites for the first three."
+
+[[group]]
+id = "indexing"
+title = "Stage 1 · Controlled Indexing"
+intro = "Index-time interventions that decide what may enter the retrievable corpus, and attach metadata (trust, time, structure) that later stages can condition on. A polluted index sets a ceiling that downstream filtering cannot fully remove."
+
+  [[group.section]]
+  id = "provenance-trust"
+  title = "Provenance and trust"
+  paper_ref = "§3.1 (1)"
+  intro = "Stratify the index by verifiable provenance: source credibility, content credentials, and signals for machine-generated text (watermarks, detectors), so that retrieval can be restricted to trusted strata."
+
+  [[group.section]]
+  id = "quality"
+  title = "Quality filtering and canonicalization"
+  paper_ref = "§3.1 (2)"
+  intro = "Raise the information density of the index: deduplication, low-quality filtering, document cleaning and parsing, datastore curation. Several entries come from pretraining-corpus curation, whose techniques transfer to retrieval corpora."
+
+  [[group.section]]
+  id = "temporal"
+  title = "Temporal validity"
+  paper_ref = "§3.1 (3)"
+  intro = "Treat time as an admission constraint: versioned and incrementally updated indexes, time-aware graphs, benchmarks of outdated knowledge."
+
+  [[group.section]]
+  id = "structure"
+  title = "Structure-aware indexing"
+  paper_ref = "§3.1 (4)"
+  intro = "Keep the relational and hierarchical context that flat chunking strips away: graph-based RAG, hierarchical trees, knowledge-graph construction, chunking granularity."
+
+[[group]]
+id = "retrieval"
+title = "Stage 2 · Robust Retrieval"
+intro = "Reduce retriever-level noise before the context is assembled. The emphasis is precision and resistance to hard distractors: passages that match the topic and do not support the answer."
+
+  [[group.section]]
+  id = "query-transformation"
+  title = "Query transformation"
+  paper_ref = "§3.2 (1)"
+  intro = "Close the gap between an underspecified query and the corpus: rewriting, generative expansion, decomposition, rewriters trained from downstream feedback."
+
+  [[group.section]]
+  id = "hybrid-routing"
+  title = "Hybrid retrieval and routing"
+  paper_ref = "§3.2 (2)"
+  intro = "Fuse sparse and dense signals, or route between retrievers and the model's parametric memory, including decisions on whether to retrieve at all."
+
+  [[group.section]]
+  id = "distractor-aware-training"
+  title = "Distractor-aware retriever training"
+  paper_ref = "§3.2 (3)"
+  intro = "Train retrievers to separate evidence from topical near misses: hard negatives, instruction-following embedders, supervision from LLM-judged utility, reasoning-intensive retrieval."
+
+  [[group.section]]
+  id = "fine-grained-matching"
+  title = "Fine-grained relevance matching"
+  paper_ref = "§3.2 (4)"
+  intro = "Go beyond a single vector per document: late interaction, multi-vector indexes, and their extension to visually rich documents."
+
+[[group]]
+id = "assembly"
+title = "Stage 3 · Context Assembly"
+intro = "Turn a candidate set into a prompt with as much usable evidence per token as possible."
+
+  [[group.section]]
+  id = "selection-pruning"
+  title = "Selection and pruning"
+  paper_ref = "§3.3 (1)"
+  intro = "The first noise gate of the prompt: LLM-based reranking, diversity-aware subset selection, sentence- and token-level filtering, adaptive context size, abstention when evidence is insufficient."
+
+  [[group.section]]
+  id = "compression"
+  title = "Context compression"
+  paper_ref = "§3.3 (2)"
+  intro = "Extractive, abstractive and soft-prompt compression of retrieved or accumulated context."
+
+  [[group.section]]
+  id = "layout"
+  title = "Layout and position bias"
+  paper_ref = "§3.3 (3)"
+  intro = "Where evidence sits in the prompt: lost-in-the-middle analyses, positional calibration, reordering."
+
+  [[group.section]]
+  id = "conflict"
+  title = "Knowledge conflict resolution"
+  paper_ref = "§3.3 (4)"
+  intro = "Conflicts among retrieved passages and between context and parametric knowledge: conflict-aware prompting, evidence grading, decoding-time interventions, benchmarks."
+
+[[group]]
+id = "verification"
+title = "Stage 4 · Retrieval Verification"
+intro = "Check whether retrieval helped the generation, whether the answer can be traced to evidence, and whether the retrieval channel was attacked. The results feed back into the earlier stages."
+
+  [[group.section]]
+  id = "utility"
+  title = "Utility evaluation"
+  paper_ref = "§3.4 (1)"
+  intro = "Measure whether retrieved context benefits generation, beyond ranking metrics: RAG evaluation frameworks, retrieval-utility measures, faithfulness and robustness benchmarks."
+
+  [[group.section]]
+  id = "attribution"
+  title = "Fine-grained attribution"
+  paper_ref = "§3.4 (2)"
+  intro = "Trace long answers to evidence at the level of claims and spans: citation generation and evaluation, fact-checkers, post-hoc verification."
+
+  [[group.section]]
+  id = "safety"
+  title = "Retrieval safety auditing"
+  paper_ref = "§3.4 (3)"
+  intro = "Adversarial noise: indirect prompt injection through retrieved content, corpus and memory poisoning, and defenses."
+
+[[group]]
+id = "loop"
+title = "Stage 5 · Closed-Loop Training"
+intro = "In multi-turn retrieve-and-reason loops one misleading context can cascade through a trajectory. Denoising becomes dynamic flow control, and downstream failures become a training signal for the upstream."
+
+  [[group.section]]
+  id = "orchestration"
+  title = "Loop orchestration"
+  paper_ref = "§3.5"
+  intro = "Structured control of iterative retrieval: decomposition and planning, adaptive decisions on when to retrieve or stop."
+
+  [[group.section]]
+  id = "policy-learning"
+  title = "End-to-end policy learning"
+  paper_ref = "§3.5"
+  intro = "Optimize for downstream utility: retrievers trained from generation feedback, generators trained to tolerate retrieved noise, and search agents trained with reinforcement learning."
+
+  [[group.section]]
+  id = "self-evolution"
+  title = "Self-evolution"
+  paper_ref = "§3.5"
+  intro = "Systems that keep improving from their own history: reflection, memory management, automatic optimization of the pipeline."
+
+[[group]]
+id = "apps"
+title = "Applications"
+intro = "In real systems the noise is coupled across stages. The paper works through four settings; the table of failure signatures and recipes is reproduced below."
+
+  [[group.section]]
+  id = "coding-agents"
+  title = "Coding agents"
+  paper_ref = "§4.1"
+  intro = "Repository-scale search with very sparse actionable signal: hierarchical localization, syntax-aware context, execution as verification."
+
+  [[group.section]]
+  id = "memory"
+  title = "Long-term memory assistants"
+  paper_ref = "§4.2"
+  intro = "Accumulated history degrades into redundancy, temporal drift and stale-state conflict: consolidation, structured memory, time-aware retrieval, memory poisoning."
+
+  [[group.section]]
+  id = "deep-research"
+  title = "Deep research"
+  paper_ref = "§4.3"
+  intro = "Open-ended queries over heterogeneous sources: sub-query drift, evidence dilution and attribution gaps in long reports."
+
+  [[group.section]]
+  id = "multimodal"
+  title = "Multimodal understanding"
+  paper_ref = "§4.4"
+  intro = "Long video, visually rich documents and time series, where the evidence is a tiny part of the stream."

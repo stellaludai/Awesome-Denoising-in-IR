@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If this list is useful in your work, please cite the paper it accompanies."
+title: "Awesome Denoising in IR"
+type: dataset
+authors:
+  - family-names: Dai
+    given-names: Lu
+repository-code: "https://github.com/stellaludai/Awesome-Denoising-in-IR"
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "LLM-Oriented Information Retrieval: A Denoising-First Perspective"
+  authors:
+    - family-names: Dai
+      given-names: Lu
+    - family-names: Sun
+      given-names: Liang
+    - family-names: Cao
+      given-names: Fanpu
+    - family-names: Rao
+      given-names: Ziyang
+    - family-names: Yang
+      given-names: Cehao
+    - family-names: Liu
+      given-names: Hao
+    - family-names: Xiong
+      given-names: Hui
+  collection-title: "Proceedings of the 49th International ACM SIGIR Conference on Research and Development in Information Retrieval (SIGIR '26)"
+  year: 2026
+  start: 2644
+  end: 2659
+  doi: "10.1145/3805712.3808544"
+  url: "https://arxiv.org/abs/2605.00505"

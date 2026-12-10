@@ -1,0 +1,62 @@
+name: Suggest a paper
+description: Propose a paper for the list, or a correction to an existing entry
+title: "[paper] "
+labels: ["paper"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: arXiv, ACL Anthology, OpenReview, DOI or project page
+      placeholder: https://arxiv.org/abs/2601.00001
+    validations:
+      required: true
+  - type: input
+    id: title
+    attributes:
+      label: Title
+    validations:
+      required: true
+  - type: dropdown
+    id: section
+    attributes:
+      label: Where does it belong?
+      options:
+        - "Background: evidence that noise hurts"
+        - "Background: surveys and perspectives"
+        - "Stage 1: provenance and trust"
+        - "Stage 1: quality filtering and canonicalization"
+        - "Stage 1: temporal validity"
+        - "Stage 1: structure-aware indexing"
+        - "Stage 2: query transformation"
+        - "Stage 2: hybrid retrieval and routing"
+        - "Stage 2: distractor-aware retriever training"
+        - "Stage 2: fine-grained relevance matching"
+        - "Stage 3: selection and pruning"
+        - "Stage 3: context compression"
+        - "Stage 3: layout and position bias"
+        - "Stage 3: knowledge conflict resolution"
+        - "Stage 4: utility evaluation"
+        - "Stage 4: fine-grained attribution"
+        - "Stage 4: retrieval safety auditing"
+        - "Stage 5: loop orchestration"
+        - "Stage 5: end-to-end policy learning"
+        - "Stage 5: self-evolution"
+        - "Application: coding agents"
+        - "Application: long-term memory assistants"
+        - "Application: deep research"
+        - "Application: multimodal understanding"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Which noise does it address?
+      description: One or two sentences. For a correction, say what is wrong with the current entry.
+    validations:
+      required: true
+  - type: input
+    id: code
+    attributes:
+      label: Code (optional)
