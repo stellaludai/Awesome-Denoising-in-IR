@@ -13,7 +13,7 @@ The list accompanies our SIGIR 2026 perspective paper and follows its taxonomy:
 > Lu Dai, Liang Sun, Fanpu Cao, Ziyang Rao, Cehao Yang, Hao Liu, Hui Xiong. SIGIR 2026.<br>
 > [arXiv](https://arxiv.org/abs/2605.00505) · [ACM DL](https://doi.org/10.1145/3805712.3808544) · [BibTeX](#citation)
 
-**651 papers**: 230 discussed in the paper and 421 added since, marked 🆕. Last updated 2026-12-10.
+**652 papers**: 230 discussed in the paper and 422 added since, marked 🆕. Last updated 2026-12-12.
 
 ## Why denoising first
 
@@ -50,8 +50,8 @@ Noise enters at three places: the corpus, the retriever, and the step that build
   - [Quality filtering and canonicalization](#quality-filtering-and-canonicalization) (18)
   - [Temporal validity](#temporal-validity) (17)
   - [Structure-aware indexing](#structure-aware-indexing) (28)
-- [Stage 2 · Robust Retrieval](#stage-2--robust-retrieval) (93)
-  - [Query transformation](#query-transformation) (28)
+- [Stage 2 · Robust Retrieval](#stage-2--robust-retrieval) (94)
+  - [Query transformation](#query-transformation) (29)
   - [Hybrid retrieval and routing](#hybrid-retrieval-and-routing) (19)
   - [Distractor-aware retriever training](#distractor-aware-retriever-training) (26)
   - [Fine-grained relevance matching](#fine-grained-relevance-matching) (20)
@@ -281,6 +281,7 @@ Close the gap between an underspecified query and the corpus: rewriting, generat
 - [Understanding the Behaviors of Environment-aware Information Retrieval](https://arxiv.org/abs/2606.16817). *ACL 2026*. Studies RL-trained LLM query writers across retrievers; optimal query styles differ by retriever, and a branching rollout stabilizes multi-step training. [[code]](https://github.com/LCO-Embedding/Envs-aware-Information-Retrieval) 🆕
 - [ConvSearch-R1: Enhancing Query Reformulation for Conversational Search with Reasoning via Reinforcement Learning](https://arxiv.org/abs/2505.15776). *EMNLP 2025*. Conversational query reformulation trained by RL from retrieval signals alone, using self-distillation warm-up and rank-incentive reward shaping, without external rewrite supervision. 🆕
 - [DeepRetrieval: Hacking Real Search Engines and Retrievers with Large Language Models via Reinforcement Learning](https://arxiv.org/abs/2503.00223). *arXiv 2025*. Trains LLMs with reinforcement learning to generate queries for search engines and retrievers, using retrieval metrics as rewards and no reference queries.
+- [ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance](https://arxiv.org/abs/2502.17057). *EMNLP 2025*. Jointly optimizes an LLM query expander via DPO with retrieval-consistency rewards and a dense retriever using the generated expansions. [[code]](https://github.com/NEUIR/ExpandR) 🆕
 - [LLM-based Query Expansion Fails for Unfamiliar and Ambiguous Queries](https://arxiv.org/abs/2505.12694). *SIGIR 2025*. Controlled study showing LLM query expansion degrades sparse and dense retrieval when the LLM lacks knowledge of the query or the query is ambiguous. [[code]](https://github.com/aken12/LLM-based-QE-fails) 🆕
 - [MMLF: Multi-query Multi-passage Late Fusion Retrieval](https://doi.org/10.18653/v1/2025.findings-naacl.367). *NAACL Findings 2025*. Pipeline that generates sub-queries, expands them into pseudo-documents, retrieves for each separately and aggregates results with reciprocal rank fusion; evaluated on five BEIR datasets.
 - **OPQE** — [Rethinking On-policy Optimization for Query Augmentation](https://arxiv.org/abs/2510.17139). *TMLR 2025*. Compares prompting-based and RL-based query augmentation in a compute-aware setting; prompting often matches RL, and OPQE trains a policy to write pseudo-documents maximizing retrieval performance. [[code]](https://github.com/BaleChen/RethinkQAug) 🆕

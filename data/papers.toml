@@ -2568,6 +2568,18 @@ in_paper = false
 summary = "Prompts an LLM (zero-shot, few-shot, chain-of-thought) to expand queries; chain-of-thought prompts are especially useful, and expansions can outperform traditional methods on MS MARCO and BEIR"
 added = "2026-12-10"
 
+[[paper]]
+name = "ExpandR"
+title = "ExpandR: Teaching Dense Retrievers Beyond Queries with LLM Guidance"
+url = "https://arxiv.org/abs/2502.17057"
+venue = "EMNLP"
+year = 2025
+section = "retrieval/query-transformation"
+in_paper = false
+summary = "Jointly optimizes an LLM query expander via DPO with retrieval-consistency rewards and a dense retriever using the generated expansions"
+code = "https://github.com/NEUIR/ExpandR"
+added = "2026-12-12"
+
 # ---------------------------------------------------------------- assembly/compression
 [[paper]]
 name = "ICAE"
